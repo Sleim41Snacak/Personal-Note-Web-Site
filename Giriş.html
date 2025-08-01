@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Giriş Formu</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-color: #00274d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sekizgen {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: #4da6ff;
+    clip-path: polygon(
+      30% 0%, 70% 0%, 
+      100% 30%, 100% 70%, 
+      70% 100%, 30% 100%, 
+      0% 70%, 0% 30%
+    );
+    animation: donme 8s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes donme {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loginbox {
+    position: relative;
+    z-index: 1; 
+    background-color: white;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 0 30px blue;
+    color: blue;
+    width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .loginbox h1 {
+    text-shadow: 0 0 5px #4da6ff;
+    margin-bottom: 30px;
+  }
+
+  #loginForm {
+    width: 100%;
+  }
+
+  .input-group {
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  .loginbox label {
+    display: block;
+    font-weight: bold;
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .loginbox input {
+    width: 100%;
+    height: 60px;
+    color: blue;
+    border-radius: 30px;
+    border: none;
+    padding-left: 20px;
+    font-size: 20px;
+    box-shadow: 0 0 20px 5px #4da6ff;
+    transition: all 0.3s ease;
+  }
+
+  .loginbox input:hover {
+    box-shadow: 0 0 25px 8px #4da6ff;
+    transform: scale(1.02);
+  }
+
+  .loginbox button {
+    width: 60%;
+    height: 55px;
+    border-radius: 50px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    margin: 20px auto 0 auto;
+    box-shadow: 0 0 5px blue;
+    display: block;
+    transition: all 0.3s ease;
+  }
+
+  .loginbox button:hover {
+    box-shadow: 0 0 15px 3px #4da6ff;
+    transform: scale(1.02);
+  }
+</style>
+</head>
+<body>
+
+  <div class="sekizgen"></div>
+
+  <div class="loginbox">
+    <h1>Lütfen Giriş Yapınız</h1>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="kullanici">Kullanıcı Adı</label>
+        <input type="text" id="kullanici" name="kullaniciAdi" required />
+      </div>
+
+      <div class="input-group">
+        <label for="sifre">Şifre</label>
+        <input type="password" id="sifre" name="sifre" required />
+      </div>
+
+      <button type="submit">Giriş Yap</button>
+    </form>
+  </div>
+<script>
+const form = document.getElementById('loginForm');
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const kullaniciAdi = document.getElementById('kullanici').value.trim();
+  const sifre = document.getElementById('sifre').value.trim();
+
+  if (!kullaniciAdi || !sifre) {
+    alert('Kullanıcı adı ve şifre boş olamaz!');
+    return;
+  }
+
+  alert('Giriş başarılı!');
+  window.open("Notlar.html", "_blank");
+});
+
+</script>
+
+
+</body>
+</html>

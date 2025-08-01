@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <title>Notlar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #00274d;
+            color: white;
+        }
+
+        #Not {
+            padding: 10px;
+            width: 250px;
+            border-radius: 30px;
+            border: none;
+            box-shadow: 0 0 20px blue;
+            height: 50px;
+            width: 400px;
+            font-size: 25px;
+            color: blue;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-left: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            height: 50px;
+            width: 100px;
+            box-shadow: 0 0 20px blue;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        li {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 8px;
+            background-color: #007bff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 0 5px blue;
+            font-size: 35px;
+        }
+
+        li:hover {
+            text-decoration: line-through;
+            box-shadow: 0 0 15px 3px #4da6ff; 
+            transform: scale(1.02);      
+            transition: all 0.3s ease;  
+        }
+        button:hover {
+            box-shadow: 0 0 15px 3px #4da6ff; 
+            transform: scale(1.02);      
+            transition: all 0.3s ease;  
+        }
+        #Not:hover {
+            box-shadow: 0 0 15px 3px #4da6ff; 
+            transform: scale(1.02);      
+            transition: all 0.3s ease;  
+        }
+
+        h1 {
+            font-size: 50px;
+            text-shadow: 0 0 10px #4da6ff;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Notlar</h1>
+    <input type="text" id="Not" name="Not" placeholder="Notunuzu buraya yazabilirsiniz">
+    <button type="button" id="Ekle">Ekle</button>
+
+    <ul id="notlarListesi"></ul>
+
+<script>
+const ekleButonu = document.getElementById("Ekle");
+const notInput = document.getElementById("Not");
+const notlarListesi = document.getElementById("notlarListesi");
+
+function notEkle() {
+    const notMetni = notInput.value.trim();
+
+    if (notMetni === "") {
+        alert("Lütfen bir not giriniz!");
+        return;
+    }
+
+    const li = document.createElement("li");
+    li.textContent = notMetni;
+    li.classList.add("animate__animated", "animate__bounceIn");
+
+    let silmeHazir = false;
+    let zamanlayici;
+
+    li.addEventListener("click", function () {
+        if (!silmeHazir) {
+
+            silmeHazir = true;
+            li.style.backgroundColor = "red";
+
+            zamanlayici = setTimeout(() => {
+                silmeHazir = false;
+                li.style.backgroundColor = "#007bff";
+            }, 1000);
+        } else {
+
+            clearTimeout(zamanlayici);
+            li.classList.remove("animate__bounceIn");
+            li.classList.add("animate__animated", "animate__zoomOut");
+
+            li.addEventListener("animationend", function () {
+                li.remove();
+            }, { once: true });
+        }
+    });
+
+    notlarListesi.appendChild(li);
+    notInput.value = "";
+}
+
+ekleButonu.addEventListener("click", notEkle);
+
+notInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        notEkle();
+    }
+});
+
+</script>
+
+</body>
+</html>
